@@ -40,6 +40,9 @@ jobs:
       - name: Test (engine, verbose)
         run: pnpm --filter @solitaire/engine test -- --reporter=verbose
 
+      - name: Test buyer copy and handoff replays
+        run: pnpm exec vitest run packages/web/tests
+
       - name: Coverage (engine)
         run: pnpm --filter @solitaire/engine run coverage
 
