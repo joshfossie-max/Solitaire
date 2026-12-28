@@ -1,6 +1,15 @@
 # Solitaire Project State Checkpoint
 
-_Last updated: June 7, 2026_
+_Updated December 28, 2026_
+
+## Main 11 | The first simulated sale
+
+Start here. The dated work below includes earlier design ideas and superseded steps.
+
+- The seller chooses when to list. The system uses remaining value as the preview price. A local listing freezes the position. The app still keeps real purchases disabled.
+- The new replay tests use the same two Draw 3 deals every time. Hand A must draw. Hand B has six immediate plays and moves the ace of diamonds to its foundation. Both buyers can undo their own move only. The original seller and frozen listing stay unchanged.
+- The tests supply sample prices, identity, and successful transfer confirmations. They exercise the game copy and the first move. The transaction, pricing calculation, and browser flow still need separate tests.
+- Work in a separate branch and review small working demos. Check for unpublished local work before syncing a local checkout. See **Next 3 Recommended Tasks** below.
 
 ## Purpose
 This checkpoint is the living handoff document for the Solitaire project. Paste this into a fresh ChatGPT thread whenever the current thread gets sluggish, or use it as the starting context before continuing development.
@@ -377,17 +386,18 @@ The user currently operates with two VS Code terminals to keep tasks separated:
 
 This separation helps avoid mixing long-running app processes with Git/checkpoint commands.
 
-## Commands That Have Been Useful
-These should be re-confirmed against the current package.json, but likely commands include:
+## Workspace commands
+
+From the repository root with pnpm 9 and dependencies installed, run the checks below. Use the final command to launch the app.
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+pnpm --filter @solitaire/engine run build
+pnpm --filter @solitaire/engine run coverage
+pnpm exec vitest run packages/web/tests
+pnpm --filter @solitaire/web run build
+pnpm --filter @solitaire/web run lint
+pnpm --filter @solitaire/web run dev
 ```
-
-Use PowerShell from the project root unless otherwise specified.
 
 ## What Not To Touch Casually
 - Waste selection state unless we are specifically working on waste behavior.
@@ -397,16 +407,12 @@ Use PowerShell from the project root unless otherwise specified.
 - Any stable game-engine logic immediately before a save/checkpoint unless tests or browser behavior confirm it.
 
 ## Next 3 Recommended Tasks
-1. Stabilize the current app state and confirm it still loads cleanly after the Pro upgrade / new checkpoint.
-2. Create or update an in-repo `PROJECT_STATE.md` / `SOLITAIRE_PROJECT_STATE.md` file using this checkpoint.
-3. Continue the next build step from the last stable UI issue, likely wallet/marketplace/game-state polish, while keeping edits small and verified.
+1. Verify the web build, lint, buyer tests, and browser. Include the web checks alongside the automated engine checks.
+2. Carry the numeric entry tier and consumed steps through a buyer session. At the $2 tier, two full Draw 3 actions leave $1.9580. One more full draw leaves $1.9370. Undo must keep that lower value.
+3. Demonstrate a development-only sale through the buyer’s first move. Check eligibility before simulated settlement. Create the buyer copy after settlement and ownership transfer succeed. Prevent repeat sales and seller play after transfer. A failed attempt must leave both ownership and test balances intact.
 
 ## How To Start A New Chat With This Checkpoint
-Paste the following instruction at the top of a new Solitaire chat:
-
-“Use this as the current Solitaire Project State checkpoint. Continue from here. Keep edits small, explain where to paste code, and ask for screenshots when the file structure differs.”
-
-Then paste this document.
+Read the Main 11 checkpoint and check the branch against the latest main. Continue with the first unfinished task. Report what changed, which tests ran, and what a player can try.
 
 ## Tone / Collaboration Notes
 The project matters personally to Josh and has become a major confidence-building project. Keep momentum high, but do not rush risky code changes. Prefer clear step-by-step guidance, concrete file locations, and quick recovery when something breaks. Celebrate working milestones because those are part of the project’s fuel.
