@@ -1,6 +1,6 @@
 # Solitaire Project State Checkpoint
 
-_Updated December 28, 2026_
+_Updated December 29, 2026_
 
 ## Main 11 | The first simulated sale
 
@@ -8,7 +8,10 @@ Start here. The dated work below includes earlier design ideas and superseded st
 
 - The seller chooses when to list. The system uses remaining value as the preview price. A local listing freezes the position. The app still keeps real purchases disabled.
 - The new replay tests use the same two Draw 3 deals every time. Hand A must draw. Hand B has six immediate plays and moves the ace of diamonds to its foundation. Both buyers can undo their own move only. The original seller and frozen listing stay unchanged.
-- The tests supply sample prices, identity, and successful transfer confirmations. They exercise the game copy and the first move. The transaction, pricing calculation, and browser flow still need separate tests.
+- Run `pnpm --filter @solitaire/web run dev` and append `?sale` to the local root URL. Production builds keep the original app. This separate practice screen uses the engine and buyer-copy helper with two test identities, a $2 tier, and sample balances. No accounts, payments, storage, or final payouts. Refresh and reset discard the session.
+- List Hand A after the two preset draws at $1.9580. Listing suspends play. Try a failed sale or withdraw before buying. A sale moves $1.9580 from the $5 buyer balance to the seller once. The next draw leaves $1.9370 of game value, even after undo. In Hand B, move the ace of diamonds home for 10 points.
+- The practice table holds numeric tier and steps in session state. Purchase confirmations are simulated. Only the sale moves balances. The normal preview still permits continued seller play and keeps purchases disabled.
+- December 29 browser checks covered transfer, rejection, withdrawal, buyer undo, and complete winning sequences of 118 and 111 buyer actions on the two selected deals.
 - Work in a separate branch and review small working demos. Check for unpublished local work before syncing a local checkout. See **Next 3 Recommended Tasks** below.
 
 ## Purpose
@@ -407,9 +410,9 @@ pnpm --filter @solitaire/web run dev
 - Any stable game-engine logic immediately before a save/checkpoint unless tests or browser behavior confirm it.
 
 ## Next 3 Recommended Tasks
-1. Verify the web build, lint, buyer tests, and browser. Include the web checks alongside the automated engine checks.
-2. Carry the numeric entry tier and consumed steps through a buyer session. At the $2 tier, two full Draw 3 actions leave $1.9580. One more full draw leaves $1.9370. Undo must keep that lower value.
-3. Demonstrate a development-only sale through the buyer’s first move. Check eligibility before simulated settlement. Create the buyer copy after settlement and ownership transfer succeed. Prevent repeat sales and seller play after transfer. A failed attempt must leave both ownership and test balances intact.
+1. Play both roles and record whether the owner, price, and available actions are clear before explaining the rules.
+2. Share the tested numeric value calculation with the original preview and support listing a fresh game of the player's choice. Keep the original preview locked while testing.
+3. Decide what buyers can see and how resale and completion should affect simulated balances before adding persistence.
 
 ## How To Start A New Chat With This Checkpoint
 Read the Main 11 checkpoint and check the branch against the latest main. Continue with the first unfinished task. Report what changed, which tests ran, and what a player can try.

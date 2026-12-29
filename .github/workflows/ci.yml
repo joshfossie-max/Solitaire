@@ -43,6 +43,11 @@ jobs:
       - name: Test buyer copy and handoff replays
         run: pnpm exec vitest run packages/web/tests
 
+      - name: Build and lint web
+        run: |
+          pnpm --filter @solitaire/web run build
+          pnpm --filter @solitaire/web run lint
+
       - name: Coverage (engine)
         run: pnpm --filter @solitaire/engine run coverage
 
