@@ -2,7 +2,17 @@
 
 _Updated December 29, 2026_
 
-## Main 11 | The first simulated sale
+## Main 11 | The $20 session
+
+Run `pnpm --filter @solitaire/web run dev` and use `/?session` for the randomized practice wallet. The fixed two-hand demo remains at `/?sale`. Both modes are development only.
+
+- Start at $20, select $1, $2, or $5 and Draw 1 or Draw 3. A new seed is generated per hand. Entry is debited once. Each draw consumes the selected mode's number of steps at 0.35% of entry per step. Sale value floors at zero. Recycling and undo do not restore value.
+- Experimental settlement rules for this test only. A win returns 1.70 times the entry including stake. Conceding pays zero. Each sale has a guaranteed simulated buyer for the full remaining value. No fees. After a sale, optional buyer play uses separate simulated funds and leaves the seller result final.
+- A guaranteed buyer permits abandoning hands at little or no cost. Results do not predict a real market. Before changing the numbers, review sale frequency, reasons, and timing. The original preview uses its own math.
+- Browser storage keeps a single session when available. Open one tab. Export CSV for completed seller results and deal seeds before resetting. No backend, actual payment, or real ownership change.
+- Preserve the restrained table design and explicit advance disclosure of costs, transaction results, and undo rules.
+
+### Earlier milestone | The first simulated sale
 
 Start here. The dated work below includes earlier design ideas and superseded steps.
 
@@ -410,9 +420,9 @@ pnpm --filter @solitaire/web run dev
 - Any stable game-engine logic immediately before a save/checkpoint unless tests or browser behavior confirm it.
 
 ## Next 3 Recommended Tasks
-1. Play both roles and record whether the owner, price, and available actions are clear before explaining the rules.
-2. Share the tested numeric value calculation with the original preview and support listing a fresh game of the player's choice. Keep the original preview locked while testing.
-3. Decide what buyers can see and how resale and completion should affect simulated balances before adding persistence.
+1. Review a real playtest CSV and the player's impressions of selling, winning, and passing hands.
+2. Compare guaranteed sales with buyer choice before evaluating economics.
+3. Decide what buyers should see and how to handle unfilled listings.
 
 ## How To Start A New Chat With This Checkpoint
 Read the Main 11 checkpoint and check the branch against the latest main. Continue with the first unfinished task. Report what changed, which tests ran, and what a player can try.

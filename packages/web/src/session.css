@@ -1,0 +1,138 @@
+.session .totals,
+.session .logtop,
+.session .choices {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.session .totals {
+  margin: 18px 0 22px;
+  justify-content: space-between;
+}
+.session .totals strong {
+  display: block;
+  font:
+    26px Georgia,
+    serif;
+}
+.session .totals > div:nth-child(2) {
+  margin-right: 5%;
+}
+.session .totals small,
+.session aside small {
+  color: #51645e;
+}
+.session .deal {
+  padding: clamp(22px, 5vw, 60px);
+  text-align: center;
+}
+.session .deal small {
+  color: #ffdb95;
+}
+.session .deal h2 {
+  font-size: clamp(32px, 5vw, 53px);
+  margin: 8px auto 28px;
+}
+.session .choice {
+  margin: 18px auto 7px;
+}
+.session .choices {
+  margin: auto;
+  max-width: 410px;
+  flex-wrap: nowrap;
+}
+.session .choices button {
+  flex: 1;
+  padding: 13px 5px;
+  font-size: 17px;
+}
+.session .choices button[aria-pressed="true"] {
+  background: #fffdf6;
+  color: #103e33;
+}
+.session .deal button.go {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  margin: 30px auto 12px;
+  background: #ffdb95;
+  color: #142f29;
+  font-size: 18px;
+  padding: 15px;
+}
+.session .log {
+  margin: 24px 0;
+  padding-top: 16px;
+  border-top: 1px solid #c8d0c4;
+}
+.session .logtop {
+  margin: 8px 0;
+}
+.session .logtop strong {
+  font: 24px Georgia;
+  margin-right: auto;
+}
+.session table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.session th,
+.session td {
+  padding: 10px;
+  border-bottom: 1px solid #d9dfd5;
+  text-align: right;
+}
+.session th:nth-child(-n + 3),
+.session td:nth-child(-n + 3) {
+  text-align: left;
+}
+.session .scroll {
+  overflow: auto;
+  margin: 12px 0;
+}
+.session [role="alert"] {
+  color: #922f23;
+}
+@media (max-width: 670px) {
+  .session .totals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 10px 0 14px;
+    gap: 4px;
+  }
+  .session .totals > div:nth-child(-n + 2) {
+    grid-column: span 2;
+  }
+  .session .totals strong {
+    font-size: 20px;
+  }
+  .session .totals h1,
+  .session .totals > div:nth-child(2) strong {
+    font-size: 26px;
+  }
+  .session .totals small {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+  .session .logtop strong {
+    width: 100%;
+  }
+  .session .logtop button {
+    font-size: 12px;
+  }
+  .session .deal {
+    font-size: 14px;
+  }
+  .session .deal h2 {
+    margin-bottom: 12px;
+  }
+  .session .deal button.go {
+    margin-top: 20px;
+  }
+  .session .sheet {
+    padding-top: 12px;
+  }
+}

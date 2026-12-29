@@ -26,7 +26,7 @@ type Listing = {
   source: BuyerGameCopySourceSnapshot;
 };
 export type Table = {
-  hand: keyof typeof deals;
+  hand: keyof typeof deals | "Random";
   owner: Owner;
   board: Board;
   terms: Terms;
@@ -43,7 +43,7 @@ export const value = ({ tier, steps }: Terms) =>
   tier * Math.max(0, 10000 - 35 * steps);
 
 export function start(
-  hand: Table["hand"],
+  hand: keyof typeof deals,
   tier: Terms["tier"] = 2,
   mode: 1 | 3 = 3,
 ): Table {
@@ -67,7 +67,7 @@ export function start(
 }
 
 export type Event =
-  | { type: "reset"; hand: Table["hand"] }
+  | { type: "reset"; hand: keyof typeof deals }
   | { type: "list" }
   | { type: "withdraw"; id: number }
   | { type: "buy"; id: number; simulateFailure?: boolean }
