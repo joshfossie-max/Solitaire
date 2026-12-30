@@ -2,6 +2,14 @@
 
 _Updated December 29, 2026_
 
+## Main 11 | Playtest journal and data collection
+
+Open /?session in development. Each hand has optional notes and sold hands have a buyer price rating. Keep individual journals and CSV exports private. Exports include hidden cards, deal seeds, and free text. The practice wallet and payout rules are unchanged.
+
+- Export CSV includes settled seller hands, separate seller and buyer counts, and the position at sale without undo history. Missing historical observations stay blank or unknown. Active seconds estimate visible time between actions, capped at 60 seconds per interval. Repeat reveals after undo count as flips.
+- Review buyer credits against purchase prices for wins and concessions. Report coverage separately for open, skipped, unfinished, unknown, and self-reported outcomes. Compare sale prices and buyer ratings by entry, draw mode, and time played. Separate zero-draw sales.
+- Use the first batch to check data quality. Legal non-stock plays describe immediate options only. Guaranteed purchases and same-player handoffs cannot establish independent demand. Keep pricing fixed during this batch.
+
 ## Main 11 | The $20 session
 
 Run `pnpm --filter @solitaire/web run dev` and use `/?session` for the randomized practice wallet. The fixed two-hand demo remains at `/?sale`. Both modes are development only.

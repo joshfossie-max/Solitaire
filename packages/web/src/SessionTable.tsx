@@ -9,6 +9,8 @@ import {
   type Session,
   type Tier,
 } from "./session";
+import { record, csv as exportRows, type Study, readClock } from "./playtest";
+import { useRef } from "react";
 import "./practice.css";
 import "./session.css";
 
@@ -16,7 +18,7 @@ const key = "solitaire.practice.session.v1";
 const cash = (amount: number) => money(amount).replace(/(\.\d\d)00$/, "$1");
 const delta = (amount: number) =>
   (amount < 0 ? "−" : amount > 0 ? "+" : "") + cash(Math.abs(amount));
-function restore(): Session {
+function restore(initial?: Study): Study {
   try {
     const data = localStorage.getItem(key);
     if (data) {
@@ -32,7 +34,7 @@ function restore(): Session {
   } catch {
     /* Session remains available without browser storage. */
   }
-  return fresh();
+  return initial ?? fresh();
 }
 function seed() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
@@ -40,21 +42,7 @@ function seed() {
   ).join("");
 }
 function download(s: Session) {
-  const csv = [
-    "Hand,Mode,Result,Entry,Credit,Net,Balance,Value steps,Deal",
-    ...s.receipts.map((r) =>
-      [
-        r.n,
-        r.mode,
-        r.result,
-        ...[r.entry, r.credit, r.credit - r.entry, r.balance].map((n) =>
-          (n / 10000).toFixed(4),
-        ),
-        r.steps,
-        "deal-" + r.seed,
-      ].join(","),
-    ),
-  ].join("\r\n");
+  const csv = exportRows(s);
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   link.download = "Solitaire-results.csv";
@@ -62,8 +50,39 @@ function download(s: Session) {
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
 
-export default function SessionTable() {
-  const [s, send] = useReducer(session, undefined, restore);
+export default function SessionTable({ initial }: { initial?: Study }) {
+  const [s, dispatch] = useReducer(record, initial, restore);
+  const clock = useRef(0);
+  useEffect(() => {
+    const restart = () => {
+      clock.current = document.hidden ? 0 : readClock();
+    };
+    restart();
+    document.addEventListener("visibilitychange", restart);
+    return () => document.removeEventListener("visibilitychange", restart);
+  }, []);
+  function send(event: Parameters<typeof session>[1]) {
+    const now = readClock();
+    const ms = clock.current
+      ? Math.max(0, Math.min(60000, now - clock.current))
+      : 0;
+    clock.current = document.hidden ? 0 : now;
+    if (
+      event.type === "deal" ||
+      event.type === "clear" ||
+      event.type === "next"
+    )
+      select(null);
+    dispatch({ event, ms });
+  }
+  const [selection, select] = useState<number | null>(null);
+  const index =
+    selection ??
+    (s.table && !s.end && s.table.owner === "seller"
+      ? s.receipts.length
+      : s.receipts.length - 1);
+  const observation = s.observations?.[index];
+
   const { table: t, receipts: rows, end, balance } = s;
   const last = rows.at(-1);
   const [tier, setTier] = useState<Tier>(
@@ -358,6 +377,62 @@ export default function SessionTable() {
             )}
           </aside>
         </div>
+        {index >= 0 && (
+          <details className="notes">
+            <summary>Playtest journal · Hand {index + 1}</summary>
+            <label>
+              Hand{" "}
+              <select
+                value={index}
+                onChange={(e) => select(Number(e.target.value))}
+              >
+                {Array.from(
+                  { length: n + Number(Boolean(t && !end && !buyer)) },
+                  (_, i) => (
+                    <option key={i} value={i}>
+                      {i + 1} · {rows[i]?.result ?? "In progress"}
+                    </option>
+                  ),
+                )}
+              </select>
+            </label>
+            {observation?.outcome && (
+              <label>
+                Buyer experience · {observation.outcome}
+                <select
+                  aria-label="Buyer value"
+                  value={observation.rating ?? ""}
+                  onChange={(e) =>
+                    dispatch({ index, edit: { rating: e.target.value } })
+                  }
+                >
+                  <option value="">How did the price feel?</option>
+                  <option>Too expensive</option>
+                  <option>Fair</option>
+                  <option>A bargain</option>
+                  <option>Unsure</option>
+                </select>
+              </label>
+            )}
+            <label>
+              Optional notes
+              <textarea
+                placeholder="What made you keep playing, sell, or stop?"
+                maxLength={1500}
+                value={observation?.note ?? ""}
+                onChange={(e) =>
+                  dispatch({ index, edit: { note: e.target.value } })
+                }
+              />
+            </label>
+            <p>
+              Notes stay in this browser and go into the CSV once your hand
+              settles. Buyer time starts at sale. Timers count visible time
+              between actions, up to 60 seconds per gap. Listing review is
+              excluded.
+            </p>
+          </details>
+        )}
         <section className="log">
           <div className="logtop">
             <strong>Session history</strong>
@@ -384,7 +459,8 @@ export default function SessionTable() {
             {saved
               ? "Saved in this browser when storage is available. Use one tab and reopen the same file. "
               : ""}
-            Settled net counts finished hands only. Export before resetting.
+            CSV includes settled hands, buyer results, timing, handoff positions
+            and notes. Export before resetting. No data is sent automatically.
           </p>
           {n > 0 && (
             <div className="scroll">
@@ -395,6 +471,7 @@ export default function SessionTable() {
                       "Hand",
                       "Mode",
                       "Result",
+                      "Buyer",
                       "Entry",
                       "Credit",
                       "Net",
@@ -410,6 +487,10 @@ export default function SessionTable() {
                       <td>{r.n}</td>
                       <td>Draw {r.mode}</td>
                       <td>{r.result}</td>
+                      <td>
+                        {s.observations?.[r.n - 1]?.outcome ??
+                          (r.result === "Sold" ? "Unknown" : "—")}
+                      </td>
                       <td>{cash(r.entry)}</td>
                       <td>{cash(r.credit)}</td>
                       <td>{delta(r.credit - r.entry)}</td>

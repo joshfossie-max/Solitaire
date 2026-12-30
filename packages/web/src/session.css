@@ -136,3 +136,37 @@
     padding-top: 12px;
   }
 }
+.session .notes {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: #fffdf7;
+  border: 1px solid #deded0;
+  border-radius: 14px;
+}
+.session .notes summary {
+  font: 20px Georgia;
+  cursor: pointer;
+}
+.session .notes label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.session .notes :is(select, textarea) {
+  background: white;
+  color: inherit;
+  border: 1px solid #c8d0c4;
+  border-radius: 8px;
+  font: 16px system-ui;
+  padding: 8px;
+  max-width: 100%;
+}
+.session .notes select {
+  margin-left: 8px;
+}
+.session .notes textarea {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  min-height: 78px;
+}
